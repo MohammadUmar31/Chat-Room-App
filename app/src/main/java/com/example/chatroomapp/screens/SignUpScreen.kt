@@ -58,7 +58,7 @@ fun SignUpScreen(
                 authViewModel.clearAuthResult()
             }
             is Result.Error->{
-                makeText(context, "Sign Up Failed: ${(result as Result.Error).exception.message}", Toast.LENGTH_SHORT).show()
+                makeText(context, "Sign Up Failed: ${result.exception.message}", Toast.LENGTH_SHORT).show()
                 authViewModel.clearAuthResult()
             }
             else ->{

@@ -50,7 +50,7 @@ fun SignInScreen(
                 authViewModel.clearAuthResult()
             }
             is Result.Error->{
-                Toast.makeText(context, "Sign In Failed: ${(result as Result.Error).exception.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Sign In Failed: ${result.exception.message}", Toast.LENGTH_SHORT).show()
                 authViewModel.clearAuthResult()
             }
             else ->{
