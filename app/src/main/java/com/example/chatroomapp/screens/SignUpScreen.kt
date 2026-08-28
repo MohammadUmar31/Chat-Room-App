@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.chatroomapp.repository.AuthViewModel
@@ -32,6 +31,7 @@ import com.example.chatroomapp.repository.AuthViewModel
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.livedata.observeAsState
 import android.widget.Toast
+import android.widget.Toast.makeText
 import androidx.compose.ui.platform.LocalContext
 import com.example.chatroomapp.database.Result
 
@@ -53,12 +53,12 @@ fun SignUpScreen(
     LaunchedEffect(authResult) {
         when(val result = authResult){
             is Result.Success->{
-                Toast.makeText(context,"Sign Up Successful", Toast.LENGTH_SHORT).show()
+                makeText(context,"Sign Up Successful", Toast.LENGTH_SHORT).show()
                 onSignUpSuccess()
                 authViewModel.clearAuthResult()
             }
             is Result.Error->{
-                Toast.makeText(context, "Sign Up Failed: ${(result as Result.Error).exception.message}", Toast.LENGTH_SHORT).show()
+                makeText(context, "Sign Up Failed: ${(result as Result.Error).exception.message}", Toast.LENGTH_SHORT).show()
                 authViewModel.clearAuthResult()
             }
             else ->{

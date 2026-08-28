@@ -49,7 +49,7 @@ fun ChatRoomListScreen(
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(16.dp))
-        LazyColumn() {
+        LazyColumn{
             items(rooms){room->
                 RoomItem(room=room, onJoinClick = { onJoinClick(room) })
             }
